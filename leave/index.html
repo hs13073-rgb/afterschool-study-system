@@ -215,7 +215,7 @@
     // =========================================================================
     // 【重要設定】請將下方網址替換為您部署 Google Apps Script 後取得的 Web App URL
     // =========================================================================
-    const GAS_API_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyw7jVnn93_obTlGx9AnJ7fAPSQhcHDxHg8TA6BDywfjzpWPuCdyFXRGUiKylmfqal6/exec';
 
     let sysConfig = null;
     let suspendedMap = {};
@@ -343,7 +343,7 @@
 
         document.getElementById('schoolYearBadge').textContent = sysConfig.SCHOOL_YEAR || '東興國中自習系統';
         document.getElementById('cutoffInfoText').textContent =
-          `3. 線上請假截止時間：平日當日 ${sysConfig.LEAVE_CUTOFF_WEEKDAY || '17:30'} 前、週六當日 ${sysConfig.LEAVE_CUTOFF_SATURDAY || '07:50'} 前；超過時間或有疑問請聯絡教務處。`;
+          `3. 線上請假截止時間：平日當日 ${sysConfig.LEAVE_CUTOFF_WEEKDAY || '17:40'} 前、週六當日 ${sysConfig.LEAVE_CUTOFF_SATURDAY || '08:00'} 前；超過時間或有疑問請聯絡教務處。`;
         document.getElementById('officeContactFooter').textContent =
           sysConfig.OFFICE_CONTACT || '家長有疑問或是超過請假截止時間請聯絡教務處。';
         document.getElementById('periodWeekdayHint').textContent =
@@ -527,8 +527,8 @@
         tbody.innerHTML = leaves.map(l => {
           const dow = new Date(l.date.replace(/-/g, '/') + ' 12:00:00').getDay();
           const cutoff = sysConfig
-            ? (dow === 6 ? (sysConfig.LEAVE_CUTOFF_SATURDAY || '07:50') : (sysConfig.LEAVE_CUTOFF_WEEKDAY || '17:30'))
-            : '17:30';
+            ? (dow === 6 ? (sysConfig.LEAVE_CUTOFF_SATURDAY || '08:00') : (sysConfig.LEAVE_CUTOFF_WEEKDAY || '17:40'))
+            : '17:40';
           const canCancel = (l.date > todayStr) || (l.date === todayStr && nowHHmm <= cutoff);
           const periodTxt = l.periods || '全時段';
           const actionHtml = canCancel
@@ -616,8 +616,8 @@
       }
       if (dateStr === todayStr && sysConfig) {
         const cutoff = (dow === 6)
-          ? (sysConfig.LEAVE_CUTOFF_SATURDAY || '07:50')
-          : (sysConfig.LEAVE_CUTOFF_WEEKDAY || '17:30');
+          ? (sysConfig.LEAVE_CUTOFF_SATURDAY || '08:00')
+          : (sysConfig.LEAVE_CUTOFF_WEEKDAY || '17:40');
         if (nowHHmm > cutoff) {
           return {
             valid: false,
